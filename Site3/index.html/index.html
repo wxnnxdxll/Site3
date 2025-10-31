@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КОНОПОИСК - Ваш гид в мире кино</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff9e00;
+            --primary-dark: #e68a00;
+            --dark: #1a1a1a;
+            --dark-light: #2d2d2d;
+            --text: #ffffff;
+            --text-secondary: #b3b3b3;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark-light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            background-color: #3d3d3d;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1489599804159-036feb73e2e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .stars {
+            color: var(--primary);
+        }
+
+        /* Movies Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--text);
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .movie-card {
+            background-color: var(--dark-light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .movie-rating {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: var(--dark-light);
+            color: var(--text);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-light);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 15px 0 0;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .movie-poster {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Additional Styles */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: var(--primary);
+            color: var(--dark);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .movie-card-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .card-with-badge {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-film"></i></span>
+                    <span>КИНОПОИСК</span>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Поиск фильмов, сериалов, актеров...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#">Фильмы</a></li>
+                        <li><a href="#">Сериалы</a></li>
+                        <li><a href="#">Актеры</a></li>
+                        <li><a href="#">Новости</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="rating">
+                    <div class="rating-value">8.7</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <h1>Оппенгеймер</h1>
+                <p>История жизни американского физика-теоретика Роберта Оппенгеймера, который руководил Манхэттенским проектом — программой по созданию первой атомной бомбы.</p>
+                <button class="btn btn-primary">Смотреть трейлер</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Популярные фильмы</h2>
+                <a href="#" class="view-all">Все популярные</a>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active">Все</button>
+                <button class="filter-btn">2023</button>
+                <button class="filter-btn">2022</button>
+                <button class="filter-btn">Русские</button>
+                <button class="filter-btn">Зарубежные</button>
+                <button class="filter-btn">Фантастика</button>
+                <button class="filter-btn">Драма</button>
+                <button class="filter-btn">Комедия</button>
+            </div>
+            
+            <div class="movies-grid">
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.9</div>
+                    <img src="https://wallpaper.forfun.com/fetch/3d/3dbd09e4e0558eb22051addaa6efa2e6.jpeg" alt="Фильм 1" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Начало</h3>
+                        <div class="movie-meta">
+                            <span>2010</span>
+                            <span class="movie-rating">8.7</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.7</div>
+                    <img src="https://i.ytimg.com/vi/JPSxCAvwFdU/maxresdefault.jpg" alt="Фильм 2" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Побег из Шоушенка</h3>
+                        <div class="movie-meta">
+                            <span>1994</span>
+                            <span class="movie-rating">9.1</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.5</div>
+                    <img src="https://avatars.mds.yandex.net/i?id=0c36039492f704ae845395b219b78f89_l-12423030-images-thumbs&n=13" alt="Фильм 3" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Темный рыцарь</h3>
+                        <div class="movie-meta">
+                            <span>2008</span>
+                            <span class="movie-rating">8.9</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.3</div>
+                    <img src="https://avatars.mds.yandex.net/i?id=a9d4973918e5e97250b9082199737dc8_l-5235948-images-thumbs&n=13" alt="Фильм 4" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Форрест Гамп</h3>
+                        <div class="movie-meta">
+                            <span>1994</span>
+                            <span class="movie-rating">8.8</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.2</div>
+                    <img src="https://i.ytimg.com/vi/P5sTsiwyG6c/maxresdefault.jpg" alt="Фильм 5" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Криминальное чтиво</h3>
+                        <div class="movie-meta">
+                            <span>1994</span>
+                            <span class="movie-rating">8.6</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card card-with-badge">
+                    <div class="movie-card-badge">8.1</div>
+                    <img src="https://i.pinimg.com/originals/a6/9e/d5/a69ed5b33a5779a77f38b63f6ec48c2f.png" alt="Фильм 6" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Интерстеллар</h3>
+                        <div class="movie-meta">
+                            <span>2014</span>
+                            <span class="movie-rating">8.6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: var(--dark-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Новинки</h2>
+                <a href="#" class="view-all">Все новинки</a>
+            </div>
+            
+            <div class="movies-grid">
+                <div class="movie-card">
+                    <img src="https://avatars.mds.yandex.net/get-vthumb/2455673/e386ab46fc8cbeaee4723d4a8da2a384/564x318_1" alt="Новинка 1" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Дюна: Часть вторая</h3>
+                        <div class="movie-meta">
+                            <span>2023</span>
+                            <span class="movie-rating">1.3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card">
+                    <img src="https://avatars.mds.yandex.net/get-vthumb/3644217/d0c962899c0c0816cfc38244517b040f/800x450" alt="Новинка 2" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Миссия невыполнима 7</h3>
+                        <div class="movie-meta">
+                            <span>2023</span>
+                            <span class="movie-rating">7.8</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card">
+                    <img src="https://cdn.marvel.com/content/1x/guardians_15.png" alt="Новинка 3" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Стражи Галактики 3</h3>
+                        <div class="movie-meta">
+                            <span>2023</span>
+                            <span class="movie-rating">8.0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="movie-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=2e0a464672cbf50014f99360d1ae060a_l-10680870-images-thumbs&n=13" alt="Новинка 4" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Барби</h3>
+                        <div class="movie-meta">
+                            <span>2023</span>
+                            <span class="movie-rating">7.5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FilmSearch</h3>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Реклама</a></li>
+                        <li><a href="#">Помощь</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Разделы</h3>
+                    <ul>
+                        <li><a href="#">Фильмы</a></li>
+                        <li><a href="#">Сериалы</a></li>
+                        <li><a href="#">ТВ-каналы</a></li>
+                        <li><a href="#">Коллекции</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Пользователям</h3>
+                    <ul>
+                        <li><a href="#">Регистрация</a></li>
+                        <li><a href="#">Войти</a></li>
+                        <li><a href="#">Настройки</a></li>
+                        <li><a href="#">Подписка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 КОНОПОИСК. Все права не защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Фильтрация по жанрам/годам
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Убираем активный класс у всех кнопок
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавляем активный класс нажатой кнопке
+                    this.classList.add('active');
+                    
+                    // Здесь будет логика фильтрации фильмов
+                    console.log('Фильтр: ' + this.textContent);
+                });
+            });
+            
+            // Поиск фильмов
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert('Поиск: ' + query);
+                    // Здесь будет логика поиска
+                }
+            }
+            
+            // Карточки фильмов
+            const movieCards = document.querySelectorAll('.movie-card');
+            
+            movieCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.movie-title').textContent;
+                    alert('Выбран фильм: ' + title);
+                    // Здесь будет переход на страницу фильма
+                });
+            });
+        });
+    </script>
+</body>
+</html>
